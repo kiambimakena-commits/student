@@ -1,0 +1,311 @@
+
+// ==================================
+// JAVASCRIPT PRACTICE WORKSHEET
+// FUNCTIONS, ARRAYS AND OBJECTS
+// ==================================
+
+
+// PART 1: FUNCTIONS
+
+// 1. Greeting function
+function greetStudent(name) {
+    return "Welcome, " + name + "!";
+}
+console.log("Q1:", greetStudent("Kojo"));
+
+
+// 2. Add two numbers
+function addNumbers(num1, num2) {
+    return num1 + num2;
+}
+console.log("Q2:", addNumbers(5, 10));
+console.log(addNumbers(20, 30));
+console.log(addNumbers(7, 8));
+
+
+// 3. Pass or fail
+function checkResult(score) {
+    if (score >= 50) {
+        return "Pass";
+    } else {
+        return "Fail";
+    }
+}
+console.log("Q3:", checkResult(70));
+console.log(checkResult(40));
+
+
+// 4. Calculate average
+function calculateAverage(a, b, c) {
+    return (a + b + c) / 3;
+}
+console.log("Q4:", calculateAverage(60, 70, 80));
+
+
+// 5. Count items in an array
+function countItems(items) {
+    return items.length;
+}
+console.log("Q5:", countItems(["Apple", "Mango", "Orange"]));
+console.log(countItems([]));
+
+
+// ==================================
+// PART 2: ARRAYS
+// ==================================
+
+const scores = [45, 78, 90, 32, 67, 85, 50];
+const fruits = ["mango", "orange", "banana", "apple"];
+
+
+// 6. Accessing values
+console.log("Q6: First score:", scores[0]);
+console.log("Last score:", scores[scores.length - 1]);
+console.log("Third fruit:", fruits[2]);
+
+
+// 7. Updating an array
+fruits[2] = "pineapple";
+fruits.push("pawpaw");
+fruits.pop();
+
+console.log("Q7:", fruits);
+
+
+// 8. Loop through an array
+console.log("Q8: All scores");
+for (let score of scores) {
+    console.log(score);
+}
+
+
+// 9. Filter scores
+const passedScores = scores.filter(function(score) {
+    return score >= 50;
+});
+console.log("Q9:", passedScores);
+
+
+// 10. Transform values
+const newScores = scores.map(function(score) {
+    return score + 5;
+});
+console.log("Q10:", newScores);
+console.log("Original scores:", scores);
+
+
+// 11. Find a value
+const foundScore = scores.find(function(score) {
+    return score > 80;
+});
+console.log("Q11:", foundScore);
+
+
+// 12. Calculate total
+const total = scores.reduce(function(sum, score) {
+    return sum + score;
+}, 0);
+console.log("Q12:", total);
+
+
+// ==================================
+// PART 3: OBJECTS
+// ==================================
+
+
+// Student object for questions 13-16
+const student = {
+    id: 101,
+    name: "Ama Mensah",
+    age: 20,
+    course: "JavaScript",
+    score: 78
+};
+
+
+// 13. Read properties
+console.log("Q13: Name:", student.name);
+console.log("Age:", student.age);
+console.log("Score:", student.score);
+
+
+// 14. Update properties
+student.score = 88;
+student.course = "Web Development";
+
+console.log("Q14:", student);
+
+
+// 15. Add and remove properties
+student.email = "ama@gmail.com";
+delete student.age;
+
+console.log("Q15:", student);
+
+
+// 16. Object method
+student.introduce = function() {
+    return "My name is " + this.name +
+           " and I study " + this.course;
+};
+
+console.log("Q16:", student.introduce());
+
+
+// 17. Array of objects
+const studentList = [
+    { id: 1, name: "Ama", score: 75 },
+    { id: 2, name: "Kojo", score: 42 },
+    { id: 3, name: "Esi", score: 90 }
+];
+
+console.log("Q17:", studentList);
+
+
+// ==================================
+// PART 4: COMBINE THE CONCEPTS
+// ==================================
+
+const students = [
+    { id: 1, name: "Ama", score: 75 },
+    { id: 2, name: "Kojo", score: 42 },
+    { id: 3, name: "Esi", score: 90 },
+    { id: 4, name: "Yaw", score: 55 }
+];
+
+
+// 18. Display students
+function displayStudents(studentArray) {
+    for (let item of studentArray) {
+        console.log(item.name, item.score);
+    }
+}
+
+console.log("Q18:");
+displayStudents(students);
+
+
+// 19. Find a student
+function findStudent(id) {
+    return students.find(function(item) {
+        return item.id === id;
+    });
+}
+
+console.log("Q19:", findStudent(2));
+console.log("Missing student:", findStudent(10));
+
+
+// 20. Get successful students
+function getPassedStudents() {
+    return students.filter(function(item) {
+        return item.score >= 50;
+    });
+}
+
+console.log("Q20:", getPassedStudents());
+
+
+// 21. Calculate class average
+function getClassAverage() {
+    const classTotal = students.reduce(function(sum, item) {
+        return sum + item.score;
+    }, 0);
+
+    return classTotal / students.length;
+}
+
+console.log("Q21:", getClassAverage());
+
+
+// 22. Add a student
+function addStudent(name, score) {
+    const newStudent = {
+        id: students.length + 1,
+        name: name,
+        score: score
+    };
+
+    students.push(newStudent);
+}
+
+addStudent("Kofi", 80);
+
+console.log("Q22:", students);
+
+
+// ==================================
+// FINAL CHALLENGE
+// STUDENT RESULTS MANAGER
+// ==================================
+
+
+// Add a student
+function addNewStudent(name, score) {
+    const newStudent = {
+        id: students.length + 1,
+        name: name,
+        score: score
+    };
+
+    students.push(newStudent);
+}
+
+
+// Find student by ID
+function searchStudent(id) {
+    return students.find(item => item.id === id);
+}
+
+
+// Get students who passed
+function successfulStudents() {
+    return students.filter(item => item.score >= 50);
+}
+
+
+// Calculate class average
+function calculateClassAverage() {
+    const sum = students.reduce(
+        (total, item) => total + item.score, 0
+    );
+
+    return sum / students.length;
+}
+
+
+// Display student report
+function displayReport() {
+    for (let item of students) {
+        let status;
+
+        if (item.score >= 50) {
+            status = "Pass";
+        } else {
+            status = "Fail";
+        }
+
+        console.log(
+            item.name + " - " +
+            item.score + " - " + status
+        );
+    }
+}
+
+
+// Test final challenge
+addNewStudent("Nana", 65);
+
+console.log("FINAL STUDENT REPORT");
+displayReport();
+
+console.log("Students who passed:", successfulStudents());
+
+console.log("Class average:", calculateClassAverage());
+
+console.log("Find student:", searchStudent(2));
+
+
+// ==================================
+// END OF WORKSHEET
+// ==================================
